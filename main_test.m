@@ -35,7 +35,8 @@ labelSource='none';
 if ~isempty(labelCSV)
     assert(numel(unique(baseNames))==N, ...
         'CSV matching requires unique basenames across all test subfolders.');
-    T=readtable(labelCSV,'TextType','string');
+    % Explicit delimiter: auto-detection can split basenames such as man_1_1.png on '_'.
+    T=readtable(labelCSV,'Delimiter',',','TextType','string');
     assert(all(ismember({'File','Label'},T.Properties.VariableNames)), ...
         'CSV must contain File and Label columns.');
     names=cellstr(string(T.File));
