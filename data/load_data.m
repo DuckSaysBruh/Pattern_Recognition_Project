@@ -35,6 +35,11 @@ for i=1:N
     end
     I=im2double(I);
     assert(all(isfinite(I(:))) && all(I(:)>=0 & I(:)<=1),'Invalid pixel values.');
+    if isfield(cfg,'preprocess') && isfield(cfg.preprocess,'per_image_standardize') ...
+            && cfg.preprocess.per_image_standardize
+        % Remove global brightness/contrast of each image: zero mean, unit std.
+        I=(I-mean(I(:)))/max(std(I(:)),1e-8);
+    end
     X(i,:)=I(:)';
     if mod(i,25)==0 || i==N, fprintf('Loaded %d / %d\n',i,N); end
 end

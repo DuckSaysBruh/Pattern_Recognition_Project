@@ -2,6 +2,7 @@ function cfg = config_project()
 % Central configuration. Training/test images are never committed.
 cfg.image_size = [640 640];
 cfg.resize = false;
+cfg.preprocess.per_image_standardize = true; % per-image zero mean/unit std; false: raw [0,1] pixels
 cfg.train_path = '';
 cfg.output_root = fullfile(fileparts(mfilename('fullpath')), 'results');
 cfg.methods = {'pca_bayes'};
